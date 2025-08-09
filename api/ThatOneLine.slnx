@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ThatOneLine.Core/ThatOneLine.Core.csproj" />
+    <Project Path="src/ThatOneLine.Infrastructure/ThatOneLine.Infrastructure.csproj" />
+    <Project Path="src/ThatOneLine.Web/ThatOneLine.Web.csproj" />
+  </Folder>
+</Solution>
