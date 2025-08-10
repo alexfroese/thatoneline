@@ -10,7 +10,8 @@ public class EpisodeConfiguration : IEntityTypeConfiguration<Episode>
     {
         builder.ToTable("episodes");
 
-        builder.HasOne<Series>()
+        builder
+            .HasOne<Series>()
             .WithMany()
             .HasForeignKey(e => e.SeriesId)
             .IsRequired()

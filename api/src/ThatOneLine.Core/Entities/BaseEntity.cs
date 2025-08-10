@@ -12,6 +12,7 @@ public abstract class BaseEntity
     }
 
     public void SetCreatedAt(Instant createdAt) => CreatedAt = createdAt;
+
     public void SetUpdatedAt(Instant updatedAt) => UpdatedAt = updatedAt;
 
     public override bool Equals(object? obj)

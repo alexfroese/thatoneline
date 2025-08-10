@@ -5,13 +5,19 @@ using ThatOneLine.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers().AddJsonOptions(o => o.JsonSerializerOptions.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb));
+builder
+    .Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb));
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<ThatOneLineDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("ThatOneLine"), o => o.UseNodaTime()).UseSnakeCaseNamingConvention());
+builder.Services.AddDbContext<ThatOneLineDbContext>(options =>
+    options
+        .UseNpgsql(builder.Configuration.GetConnectionString("ThatOneLine"), o => o.UseNodaTime())
+        .UseSnakeCaseNamingConvention()
+);
 
 var app = builder.Build();
 

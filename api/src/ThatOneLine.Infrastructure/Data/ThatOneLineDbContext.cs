@@ -6,14 +6,18 @@ using ThatOneLine.Core.Entities;
 
 namespace ThatOneLine.Infrastructure.Data;
 
-public class ThatOneLineDbContext(DbContextOptions<ThatOneLineDbContext> options) : DbContext(options)
+public class ThatOneLineDbContext(DbContextOptions<ThatOneLineDbContext> options)
+    : DbContext(options)
 {
     protected override void OnModelCreating(ModelBuilder builder)
     {
         builder.ApplyConfigurationsFromAssembly(typeof(ThatOneLineDbContext).Assembly);
     }
 
-    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+    public override Task<int> SaveChangesAsync(
+        bool acceptAllChangesOnSuccess,
+        CancellationToken cancellationToken
+    )
     {
         UpdateTimestamps();
 

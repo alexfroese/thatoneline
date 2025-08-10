@@ -10,13 +10,13 @@ public class SubtitleTrackConfiguration : IEntityTypeConfiguration<SubtitleTrack
     {
         builder.ToTable("subtitle_tracks");
 
-        builder.HasOne<Episode>()
+        builder
+            .HasOne<Episode>()
             .WithMany()
             .HasForeignKey(s => s.EpisodeId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Property(s => s.Format)
-            .HasConversion<string>();
+        builder.Property(s => s.Format).HasConversion<string>();
     }
 }

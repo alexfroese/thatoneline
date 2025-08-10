@@ -10,7 +10,6 @@ public class SeriesConfiguration : IEntityTypeConfiguration<Series>
     {
         builder.ToTable("series");
 
-        builder.HasIndex(s => s.Title)
-            .IsUnique();
+        builder.HasIndex(s => s.Title).IsUnique();
     }
 }

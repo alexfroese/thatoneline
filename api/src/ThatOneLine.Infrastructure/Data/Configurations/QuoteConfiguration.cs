@@ -10,13 +10,15 @@ public class QuoteConfiguration : IEntityTypeConfiguration<Quote>
     {
         builder.ToTable("quotes");
 
-        builder.HasOne<Episode>()
+        builder
+            .HasOne<Episode>()
             .WithMany()
             .HasForeignKey(q => q.EpisodeId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne<SubtitleTrack>()
+        builder
+            .HasOne<SubtitleTrack>()
             .WithMany()
             .HasForeignKey(q => q.TrackId)
             .IsRequired()
